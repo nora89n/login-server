@@ -20,7 +20,7 @@
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
 
 <c:url var="baseUrl" value="/resources" />
-<c:url var="faviconUrl" value="/favicon.ico" />
+<c:url var="rootUrl" value="" />
 
 <!DOCTYPE html>
 <!--[if IE]>  <![endif]-->
@@ -38,7 +38,7 @@
 <meta content='VMware' name='author' />
 <meta content='Copyright VMware 2011. All Rights Reserved.'
 	name='copyright' />
-<link href='${faviconUrl}' rel='shortcut icon' />
+<link href='${rootUrl}/favicon.ico' rel='shortcut icon' />
 <meta content='all' name='robots' />
 <link href='${baseUrl}/stylesheets/print.css' media='print'
 	rel='stylesheet' type='text/css' />
@@ -78,7 +78,10 @@ img.gsc-branding-img,img.gsc-branding-img-noclear,img.gcsc-branding-img,img.gcsc
 <script type="text/javascript">
 	$(document).ready(function() {
 		$('form:first *:input[type!=hidden]:first').focus();
-
+    Placeholders.init({
+      live: true, //Apply to future and modified elements too
+      hideOnFocus: true //Hide the placeholder when the element receives focus
+    });
 	});
 </script>
 <script type="text/javascript">
@@ -101,7 +104,7 @@ img.gsc-branding-img,img.gsc-branding-img-noclear,img.gcsc-branding-img,img.gcsc
 			width='373' height='70'></img> </a>
 		<div class="splash-box">
 			<article class="container">
-				<p>Sign in with your CloudFoundry.com credentials.</p>
+				<p class="intro-text">Sign in with your CloudFoundry.com credentials.</p>
 				<form id="loginForm" name="loginForm"
 					action="<c:url value="/login.do"/>" method="POST" novalidate>
 					<div>
@@ -110,10 +113,10 @@ img.gsc-branding-img,img.gsc-branding-img-noclear,img.gcsc-branding-img,img.gcsc
 								password.</div>
 						</c:if>
 						<c:forEach items="${prompts}" var="prompt">
-							<label class="input"> <span>${prompt.value[1]}</span> <input
-								id='${prompt.key}' type='${prompt.value[0]}'
-								name='${prompt.key}' />
-							</label>
+              <spring:message code="prompt.${prompt.key}"
+                text="${prompt.value[1]}" var="text"/>
+              <input id='${prompt.key}' type='${prompt.value[0]}' ${prompt.value[0]=='password'?'autocomplete="off"':''}
+                name='${prompt.key}' placeholder='${text}' />
 						</c:forEach>
 					</div>
 					<button type="submit" class="orange-button">Sign in</button>
