@@ -20,14 +20,14 @@
 <!DOCTYPE html>
 <html lang='en'>
 <head>
-    <title>UAA Reset Password | Cloud Foundry</title>
+    <title>Pivotal</title>
     <meta charset='utf-8'>
 </head>
 <body id="micro">
 <div class="content">
     <article class="container">
         <p>Enter your email to reset your password.</p>
-        <form id="forgotPasswordForm" action="<c:url value="/reset_password.do"/>" method="POST" novalidate>
+        <form id="forgotPasswordForm" action="<c:url value="/forgot_password.do"/>" method="POST" novalidate>
             <div>
                 <c:if test="${not empty success}">
                     <div class="flash">An email has been sent with password reset instructions.</div>
@@ -37,23 +37,6 @@
             <button type="submit" class="button">Reset Password</button>
         </form>
     </article>
-    <div class="message">
-        <p>
-            If you are reading this you are probably in the wrong place because
-            the UAA does not support a branded UI out of the box. To login to
-            <code>Pivotal Web Services</code>
-            <a href="https://login.run.pivotal.io">click here.</a> If you were
-            re-directed here by another application, please contact the owner of
-            that application and tell them to use the Login Server as UI entry
-            point.
-        </p>
-    </div>
-</div>
-<div class="footer"
-     title="Version: ${app.version}, Commit: ${commit_id}, Timestamp: ${timestamp}">
-    Copyright &copy;
-    <fmt:formatDate value="<%=new java.util.Date()%>" pattern="yyyy" />
-    Pivotal Software, Inc. All rights reserved.
 </div>
 </body>
 </html>
