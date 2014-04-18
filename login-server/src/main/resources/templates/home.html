@@ -3,23 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorator="layouts/main">
 <head>
-    <style th:inline="text">
-        #network-link {
-            background-image: url([[@{/resources/pivotal/images/network-logo-gray.png}]]);
-        }
-
-        #network-link:hover, #network-link-preload {
-            background-image: url([[@{/resources/pivotal/images/network-logo-teal.png}]]);
-        }
-
-        #web-services-link {
-            background-image: url([[@{/resources/pivotal/images/pws-logo-gray.png}]]);
-        }
-
-        #web-services-link:hover, #web-services-link-preload {
-            background-image: url([[@{/resources/pivotal/images/pws-logo-teal.png}]]);
-        }
-    </style>
+    <th:block layout:include="pivotal_links :: style"></th:block>
     <th:block layout:include="nav :: head"></th:block>
 </head>
 <body>
